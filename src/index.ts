@@ -22,6 +22,7 @@ import { initActualApi, shutdownActualApi } from './actual-api.js';
 import { fetchAllAccounts } from './core/data/fetch-accounts.js';
 import { setupPrompts } from './prompts.js';
 import { setupResources } from './resources.js';
+import { closeStreamableSession } from './streamable-session-registry.js';
 import { setupTools } from './tools/index.js';
 import { SetLevelRequestSchema, isInitializeRequest } from '@modelcontextprotocol/sdk/types.js';
 
@@ -264,12 +265,7 @@ async function main(): Promise<void> {
                 console.info(`Streamable HTTP session initialized (session ${sessionId}) from ${remoteAddress}`);
               },
               onsessionclosed: (sessionId) => {
-                streamableHttpTransports.delete(sessionId);
-                const closingServer = streamableHttpServers.get(sessionId);
-                if (closingServer) {
-                  closingServer.close();
-                  streamableHttpServers.delete(sessionId);
-                }
+                closeStreamableSession(sessionId, streamableHttpTransports, streamableHttpServers);
                 console.info(`Streamable HTTP session closed (session ${sessionId})`);
               },
             });
@@ -277,12 +273,7 @@ async function main(): Promise<void> {
             streamableTransport.onclose = () => {
               const activeSessionId = streamableTransport?.sessionId;
               if (activeSessionId) {
-                streamableHttpTransports.delete(activeSessionId);
-                const closingServer = streamableHttpServers.get(activeSessionId);
-                if (closingServer) {
-                  closingServer.close();
-                  streamableHttpServers.delete(activeSessionId);
-                }
+                closeStreamableSession(activeSessionId, streamableHttpTransports, streamableHttpServers);
                 console.info(`Streamable HTTP transport closed (session ${activeSessionId})`);
               }
             };
