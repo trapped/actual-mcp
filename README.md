@@ -292,3 +292,7 @@ MIT
 ## Contributing
 
 Contributions are welcome! Please feel free to submit a Pull Request.
+
+## Local project lifecycle
+
+Install a compatible Node.js and npm first. `make setup` installs the locked npm dependencies. `make clean` removes reproducible build outputs; `make prune` also removes local `node_modules`. Use `DRY_RUN=1 make clean` or `DRY_RUN=1 make prune` to preview. Saved test results, project data and shared toolchains are retained.
