@@ -6,6 +6,8 @@ MCP server for integrating Actual Budget with Claude and other LLM assistants.
 
 The Actual Budget MCP Server allows you to interact with your personal financial data from [Actual Budget](https://actualbudget.com/) using natural language through LLMs. It exposes your accounts, transactions, and financial metrics through the Model Context Protocol (MCP).
 
+The bundled Actual API client targets server 26.12.0. Keep client and server migrations aligned when upgrading a budget server.
+
 ## Features
 
 ### Resources

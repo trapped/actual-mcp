@@ -288,5 +288,5 @@ export async function deleteTransaction(id: string): Promise<unknown> {
 export async function runBankSync(accountId?: string): Promise<void> {
   await initActualApi();
   // API expects { accountId } object or undefined for all accounts
-  return api.runBankSync(accountId ? { accountId } : undefined);
+  await api.runBankSync(accountId ? { accountId } : undefined);
 }
